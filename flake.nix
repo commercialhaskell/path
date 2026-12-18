@@ -12,17 +12,12 @@
     }:
     let
       system = "x86_64-linux";
-      nixpkgsFor = nixpkgs: import nixpkgs { inherit system; config.allowUnfree = true; };
-      pkgs = nixpkgsFor nixpkgs;
-      allOverrides = pkgs.lib.composeManyExtensions [
-        self.overrides.${system}
-      ];
-      haskellPackagesFor = nixpkgs: (nixpkgsFor nixpkgs).haskellPackages.extend allOverrides;
-      haskellPackages = haskellPackagesFor nixpkgs;
+      pkgs = nixpkgs.legacyPackages.${system};
+      haskellPackages = pkgs.haskellPackages.extend (self: _: {
+        path = pkgs.haskell.lib.buildStrictly (self.callPackage ./path { });
+      });
     in
     {
-      overrides.${system} = pkgs.callPackage ./nix/overrides.nix { };
-      overlays.${system} = import ./nix/overlay.nix;
       packages.${system}.default = haskellPackages.path;
       checks.${system} = {
         release = haskellPackages.path;
@@ -41,7 +36,6 @@
         name = "path-shell";
         packages = p: [ p.path ];
         withHoogle = true;
-        doBenchmark = true;
         buildInputs = with pkgs; [
           zlib
           cabal-install
