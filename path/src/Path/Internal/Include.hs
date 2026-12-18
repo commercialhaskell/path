@@ -5,6 +5,7 @@
 {-# LANGUAGE CPP                #-}
 {-# LANGUAGE DeriveGeneric      #-}
 {-# LANGUAGE DeriveDataTypeable #-}
+{-# LANGUAGE RoleAnnotations    #-}
 {-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell    #-}
 
@@ -44,6 +45,7 @@ import qualified System.FilePath.PLATFORM_NAME as FilePath
 --
 -- All directories end in a trailing separator. There are no duplicate
 -- path separators @\/\/@, no @..@, no @.\/@, no @~\/@, etc.
+type role Path nominal nominal
 newtype Path b t = Path FilePath
   deriving (Data, Generic)
 
