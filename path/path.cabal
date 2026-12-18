@@ -17,6 +17,7 @@ extra-source-files:  CHANGELOG
                    , src/OsPath/Internal/Include.hs
                    , src/Path/Include.hs
                    , src/Path/Internal/Include.hs
+                   , test-coerce/Include.hs
                    , test-ospath/Common/Include.hs
                    , test-ospath/TH/Include.hs
                    , test/Common/Include.hs
@@ -188,6 +189,25 @@ test-suite validity-test-ospath
                    , path
                    , path:os-string-compat
                    , validity-bytestring >=0.4.1.0
+
+test-suite test-coerce
+  import: language
+  import: rts
+
+  type:              exitcode-stdio-1.0
+  main-is:           Main.hs
+
+  hs-source-dirs:    test-coerce
+
+  other-modules:     Posix
+                   , Windows
+                   , OsPathPosix
+                   , OsPathWindows
+
+  build-depends:     base
+                   , hspec      >= 2.0     && < 3
+                   , path
+                   , should-not-typecheck
 
 source-repository head
   type:              git
