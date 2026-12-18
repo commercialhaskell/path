@@ -2,14 +2,12 @@
   description = "path";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.11";
-    horizon-advance.url = "git+https://gitlab.horizon-haskell.net/package-sets/horizon-advance";
     pre-commit-hooks.url = "github:cachix/pre-commit-hooks.nix";
   };
 
   outputs =
     { self
     , nixpkgs
-    , horizon-advance
     , pre-commit-hooks
     }:
     let
@@ -19,7 +17,6 @@
       allOverrides = pkgs.lib.composeManyExtensions [
         self.overrides.${system}
       ];
-      horizonPkgs = horizon-advance.legacyPackages.${system}.extend allOverrides;
       haskellPackagesFor = nixpkgs: (nixpkgsFor nixpkgs).haskellPackages.extend allOverrides;
       haskellPackages = haskellPackagesFor nixpkgs;
     in
@@ -28,7 +25,6 @@
       overlays.${system} = import ./nix/overlay.nix;
       packages.${system}.default = haskellPackages.path;
       checks.${system} = {
-        forwardCompatibility = horizonPkgs.path;
         release = haskellPackages.path;
         pre-commit = pre-commit-hooks.lib.${system}.run {
           src = ./.;
