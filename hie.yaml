@@ -9,6 +9,9 @@ cradle:
     - path: "path/test"
       component: "path:test:test"
 
+    - path: "path/test-coerce"
+      component: "path:test:test-coerce"
+
     - path: "path/test-ospath"
       component: "path:test:test-ospath"
 

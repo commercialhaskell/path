@@ -8,6 +8,7 @@
 {-# LANGUAGE DeriveGeneric       #-}
 {-# LANGUAGE DeriveDataTypeable  #-}
 {-# LANGUAGE QuasiQuotes         #-}
+{-# LANGUAGE RoleAnnotations     #-}
 {-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell     #-}
 
@@ -69,6 +70,7 @@ import qualified System.OsString.Compat.PLATFORM_NAME as OsString
 --
 -- All directories end in a trailing separator. There are no duplicate
 -- path separators @\/\/@, no @..@, no @.\/@, no @~\/@, etc.
+type role Path nominal nominal
 newtype Path b t = Path PLATFORM_PATH
   deriving (Data, Generic)
 

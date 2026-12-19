@@ -1,10 +1,11 @@
 { mkDerivation, aeson, base, bytestring, deepseq, exceptions
 , filepath, genvalidity, genvalidity-hspec, hashable, hspec, lib
-, QuickCheck, template-haskell, text, validity-bytestring
+, QuickCheck, should-not-typecheck, template-haskell, text
+, validity-bytestring
 }:
 mkDerivation {
   pname = "path";
-  version = "0.9.6";
+  version = "0.10.0";
   src = ./.;
   libraryHaskellDepends = [
     aeson base deepseq exceptions filepath hashable template-haskell
@@ -12,8 +13,8 @@ mkDerivation {
   ];
   testHaskellDepends = [
     aeson base bytestring exceptions filepath genvalidity
-    genvalidity-hspec hspec QuickCheck template-haskell
-    validity-bytestring
+    genvalidity-hspec hspec QuickCheck should-not-typecheck
+    template-haskell validity-bytestring
   ];
   doHaddock = false;
   description = "Support for well-typed paths";

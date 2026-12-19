@@ -56,7 +56,7 @@ jobs:
 
     - name: Test the test-suite test
       run: |
-        cabal test path:test
+        cabal test path
 
   # As of 2024-07-29, the GitHub-hosted runner on ubuntu-latest comes with
   # Stack 2.15.7 and GHC 9.10.1.
@@ -90,4 +90,4 @@ jobs:
 
     - name: Test the test-suite test
       run: |
-        stack --stack-yaml "${{ matrix.stack-yaml }}" test path:test:test --system-ghc
+        stack --stack-yaml "${{ matrix.stack-yaml }}" test path:test --system-ghc
