@@ -153,6 +153,9 @@ test-suite validity-test
   import: language
   import: rts
 
+  if os(windows)
+    buildable:       False
+
   type:              exitcode-stdio-1.0
   main-is:           Main.hs
   hs-source-dirs:    validity-test
@@ -170,6 +173,9 @@ test-suite validity-test
 test-suite validity-test-ospath
   import: language
   import: rts
+
+  if os(windows)
+    buildable:       False
 
   type:              exitcode-stdio-1.0
   main-is:           Main.hs
