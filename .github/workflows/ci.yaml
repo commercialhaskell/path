@@ -13,14 +13,16 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macOS-latest, windows-latest]
-        cabal: ["3.12"]
+        cabal: ["3.16.1.0"]
         ghc:
           # GHC versions listed as current stable releases
           - "9.2.8"
           - "9.4.8"
-          - "9.6.6"
-          - "9.8.2"
-          - "9.10.1"
+          - "9.6.7"
+          - "9.8.4"
+          - "9.10.3"
+          - "9.12.5"
+          - "9.14.2"
 
     steps:
     - uses: actions/checkout@v4
